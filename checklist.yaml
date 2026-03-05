@@ -1,0 +1,16 @@
+version: 1
+rules:
+  - id: "tone_desumasu"
+    type: "llm_judge"
+    prompt: "文章が全体的に『です・ます調』で統一されているか判定し、Yes/Noで返す。"
+    severity: "error"
+
+  - id: "has_citations_section"
+    type: "regex_require"
+    pattern: "出典URL\\s*\\nhttps?://"
+    severity: "error"
+
+  - id: "min_length"
+    type: "length"
+    min_chars: 2800
+    severity: "warn"

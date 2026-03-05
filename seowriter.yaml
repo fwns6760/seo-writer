@@ -1,0 +1,36 @@
+site:
+  name: "sports-site"
+  tone: "desumasu"
+
+input:
+  suggest_format: "lines"
+
+serp:
+  provider: "google_playwright"
+  locale: "ja-JP"
+  region: "JP"
+  device: "mobile"
+  top_n: 10
+  timeout_sec: 25
+
+crawl:
+  fetch_top_pages: 5
+  max_chars_per_page: 120000
+
+allowlist:
+  domains_file: "./allowlist_domains.txt"
+
+check:
+  checklist_path: "./checklist.yaml"
+  max_revision_attempts: 2
+
+output:
+  format: "plain"
+  include_citations: true
+  save_research: false
+
+images:
+  enabled: true
+  outputs:
+    - "hero_prompt"
+    - "diagram_prompt"
